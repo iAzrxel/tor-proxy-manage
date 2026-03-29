@@ -33,7 +33,10 @@ export async function forwardRequest(
     port: target.port ? Number(target.port) : 80,
     path: target.pathname + target.search,
     method: req.method,
-    headers: req.headers,
+    headers: {
+      ...req.headers,
+      connection: "close",
+    },
     agent,
   };
 

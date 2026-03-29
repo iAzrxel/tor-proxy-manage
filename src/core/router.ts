@@ -1,5 +1,6 @@
 import { IncomingMessage, ServerResponse } from "http";
 import { forwardRequest } from "../tor/torClient";
+import { rotateCircuit } from "../tor/circuitManager";
 
 export async function handleRequest(
   req: IncomingMessage,
@@ -10,6 +11,8 @@ export async function handleRequest(
     res.end("bad request: ta faltando a url amigo");
     return;
   }
+
+  rotateCircuit();
 
   await forwardRequest(req, res);
 }
