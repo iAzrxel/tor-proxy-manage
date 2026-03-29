@@ -1,5 +1,6 @@
 import http, { IncomingMessage, ServerResponse } from "http";
 import { handleRequest } from "../core/router";
+import { handleConnect } from "./httpsTunnel";
 
 export function startProxy(port: number): void {
   const server = http.createServer(
@@ -13,6 +14,8 @@ export function startProxy(port: number): void {
       }
     },
   );
+
+  server.on("connect", handleConnect);
 
   server.listen(port, () => {
     console.log(`proxy rodando em http://localhost:${port}`);

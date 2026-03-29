@@ -1,4 +1,4 @@
-import { startProxy } from "./proxy/httProxy";
+import { startProxy } from "./proxy/httpProxy";
 
 const PORT = 3000;
 
